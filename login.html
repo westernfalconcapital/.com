@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Western Falcon Capital</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./Assets/css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Back Button -->
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Home
+        </a>
+
+        <div class="login-card">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="#d4ff4d">
+                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+                </svg>
+                <h2>Western Falcon Capital</h2>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter your Username" required>
+                    <span class="input-icon"><i class="fas fa-user"></i></span>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your Password" required>
+                    <span class="input-icon"><i class="fas fa-lock"></i></span>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Sign In</span>
+                    <div class="btn-loader">
+                        <div class="btn-spinner"></div>
+                    </div>
+                </button>
+
+                <div id="error-message" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Full Screen Loader -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader-big"></div>
+        <div class="loading-text">Redirecting to Dashboard...</div>
+    </div>
+
+    <script src="./Assets/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Western Falcon Capital</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./Assets/css/dashboard.css">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+        <p>Loading Dashboard...</p>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container" id="dashboard-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="profile-section">
+                <i class="fas fa-user-circle avatar-icon"></i>
+                <h1>Hi Kathy Daniel Kissinger</h1>
+            </div>
+        </div>
+
+        <!-- Balance Box -->
+        <div class="balance-box">
+            <div class="balance-content">
+                <p class="balance-label">Account Balance:</p>
+                <div class="balance-display">
+                    <p class="usd-balance" id="usd-balance">$700,000.00</p>
+                    <p class="btc-balance" id="btc-balance">≈ 9.45 <i class="fa-brands fa-bitcoin"></i></p>
+                </div>
+            </div>
+            <button class="eye-btn" id="eye-btn">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+
+        <!-- Withdraw Button -->
+        <button class="withdraw-btn" id="withdraw-btn">Withdraw Funds</button>
+
+        <!-- Withdrawal Records Header -->
+        <h2 class="withdrawal-header">
+            Western Falcon Capital<br>Withdrawal Records
+        </h2>
+
+        <!-- Marquee -->
+        <div class="marquee-container">
+            <div class="marquee-track" id="marquee-track">
+                <div class="withdrawal-item">
+                    <span class="name">Michael Carter</span>
+                    <span class="amount">$12,450,000</span>
+                </div>
+                <div class="withdrawal-item">
+                    <span class="name">Jennifer Brooks</span>
+                    <span class="amount">$3,800,000</span>
+                </div>
+                <div class="withdrawal-item">
+                    <span class="name">Daniel Whitman</span>
+                    <span class="amount">$1,240,000,000</span>
+                </div>
+                <div class="withdrawal-item">
+                    <span class="name">Ashley Morgan</span>
+                    <span class="amount">$27,600,000</span>
+                </div>
+                <div class="withdrawal-item">
+                    <span class="name">Robert Hayes</span>
+                    <span class="amount">$640,000,000</span>
+                </div>
+                <div class="withdrawal-item">
+                    <span class="name">Stephanie Collins</span>
+                    <span class="amount">$5,920,000</span>
+                </div>
+                <div class="withdrawal-item">
+                    <span class="name">Christopher Lane</span>
+                    <span class="amount">$2,300,000</span>
+                </div>
+                <div class="withdrawal-item">
+                    <span class="name">Amanda Foster</span>
+                    <span class="amount">$910,000,000</span>
+                </div>
+                <div class="withdrawal-item">
+                    <span class="name">Joshua Reed</span>
+                    <span class="amount">$18,750,000</span>
+                </div>
+                <div class="withdrawal-item">
+                    <span class="name">Olivia Bennett</span>
+                    <span class="amount">$7,400,000</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdrawal Popup -->
+    <div class="popup-overlay" id="popup-overlay">
+        <div class="popup-container">
+            <i class="fas fa-clock pending-icon"></i>
+            
+            <h2>Withdrawal Notice</h2>
+            
+            <p>Before you can proceed with any withdrawal or access your funds, please note that your account shows an outstanding final payment balance.</p>
+            
+            <p>To complete your withdrawal request, kindly settle your remaining payment of <strong>$3,500.00</strong>.</p>
+            
+            <p><strong>Wallet Address:</strong><br>1EDRm3pv9mdjnmx1tkbc96RNtkWLQayHh7</p>
+            
+            <img src="Img/qr.png" alt="QR Code for Wallet Address" class="qr-code">
+            
+            <p>Once payment is confirmed on the network, your withdrawal function will be activated and your funds will be released accordingly. Thank you for your prompt cooperation.</p>
+            
+            <div class="ok-btn-container">
+                <button class="ok-btn" id="ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./Assets/js/dashboard.js"></script>
+</body>
+</html>

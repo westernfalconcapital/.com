@@ -1,0 +1,407 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* ✅ FIXED: Use background-color as base, linear-gradient for depth */
+    background-color: #0a0a0a;
+    background-image: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll; /* ✅ DEFAULT TO SCROLL FOR iOS */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    
+    /* ✅ PERFORMANCE BOOST */
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* ✅ FIXED: Mobile-optimized background with fallbacks */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Multiple fallbacks for maximum compatibility */
+    background-image: 
+        url('/Img/bg-mobile.webp'), /* WebP for mobile */
+        url('/Img/bg.png'); /* PNG fallback */
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll; /* ✅ FORCE SCROLL FOR iOS */
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    z-index: 1;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #d4ff4d;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 32px;
+    transition: opacity 0.2s;
+}
+
+.back-btn:hover {
+    opacity: 0.8;
+}
+
+.back-btn i {
+    color: #d4ff4d !important;
+}
+
+.login-card {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 255, 77, 0.1);
+    border-radius: 20px;
+    padding: 48px 40px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo svg {
+    margin-bottom: 12px;
+}
+
+.logo h2 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #d4ff4d, #b8e534);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* FontAwesome Icons - PERFECT positioning */
+.input-icon i {
+    color: #d4ff4d !important;
+    font-size: 18px;
+}
+
+/* Desktop: Subtle top margin */
+@media (min-width: 768px) {
+    .input-icon {
+        margin-top: 2px;
+    }
+}
+
+/* Tablet: More top margin */
+@media (max-width: 767px) and (min-width: 481px) {
+    .input-icon {
+        margin-top: 8px;
+    }
+}
+
+/* Mobile: MAX top margin */
+@media (max-width: 480px) {
+    .input-icon {
+        margin-top: 10px;
+    }
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.input-group label {
+    display: block;
+    color: #d4ff4d;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 20px 16px 48px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 255, 77, 0.2);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #d4ff4d;
+    box-shadow: 0 0 0 3px rgba(212, 255, 77, 0.1);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.form-options {
+    margin-bottom: 32px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #e0e0e0;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+}
+
+.checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(212, 255, 77, 0.3);
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.checkbox input:checked + .checkmark {
+    background: #d4ff4d;
+    border-color: #d4ff4d;
+}
+
+.checkbox input:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #000;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #d4ff4d, #b8e534);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(212, 255, 77, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn.loading {
+    pointer-events: none;
+}
+
+.btn-text {
+    display: inline-block;
+    transition: opacity 0.3s ease;
+}
+
+.btn-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-loader.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.btn-spinner {
+    width: 100%;
+    height: 100%;
+    border: 2px solid transparent;
+    border-top: 2px solid #000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.error-message {
+    margin-top: 16px;
+    padding: 12px;
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: 8px;
+    color: #ff6b6b;
+    font-size: 14px;
+    text-align: center;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* ✅ DESKTOP ONLY: Parallax effect */
+@media (min-width: 769px) {
+    body {
+        background-attachment: fixed;
+    }
+    
+    body::before {
+        background-attachment: fixed;
+    }
+}
+
+/* ✅ MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+    body {
+        background-attachment: scroll;
+        padding: 10px;
+    }
+    
+    body::before {
+        background-attachment: scroll;
+    }
+    
+    body::after {
+        background: rgba(0, 0, 0, 0.75); /* Darker for mobile */
+    }
+    
+    .login-card {
+        padding: 40px 24px;
+        margin: 0 10px;
+    }
+    
+    .back-btn {
+        margin-bottom: 24px;
+    }
+    
+    .logo h2 {
+        font-size: 20px;
+    }
+}
+
+/* ✅ iOS SAFARI SPECIFIC FIX */
+@supports (-webkit-touch-callout: none) {
+    body {
+        background-attachment: scroll !important;
+    }
+    
+    body::before {
+        background-attachment: scroll !important;
+    }
+}
+
+/* PERFECTLY CENTERED LOADER */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    gap: 24px;
+}
+
+.loading-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-big {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(212, 255, 77, 0.2);
+    border-top: 4px solid #d4ff4d;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    flex-shrink: 0;
+}
+
+.loading-text {
+    color: #d4ff4d;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+    margin: 0;
+}

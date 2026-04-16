@@ -1,0 +1,300 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.hero-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #0a0a0a;
+    
+    /* ✅ MOBILE-OPTIMIZED: Multiple fallbacks + darker overlay */
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url('/Img/bg-mobile.webp'), /* WebP for mobile */
+        url('/Img/bg.png'); /* PNG fallback */
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll; /* Default to scroll for broad compatibility */
+    
+    /* ✅ PERFORMANCE: Hardware acceleration */
+    will-change: transform;
+    transform: translateZ(0);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    overflow: hidden;
+}
+
+/* DESKTOP ONLY: Apply fixed attachment where supported */
+@media (min-width: 769px) {
+    .hero-container {
+        /* Only apply fixed attachment if not on iOS and on desktop */
+        background-attachment: fixed;
+        background-position: center top;
+    }
+}
+
+/* iOS SAFARI SPECIFIC FIXES */
+/* Override fixed attachment for iOS devices, ensuring scroll behavior */
+@supports (-webkit-touch-callout: none) {
+    .hero-container {
+        background-attachment: scroll !important;
+    }
+}
+
+/* Decorative stars */
+.star {
+    position: absolute;
+    color: #d4ff4d;
+    font-size: 24px;
+}
+
+.star-top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.star-bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.badge {
+    background-color: rgba(40, 45, 20, 0.8);
+    color: #d4ff4d;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    z-index: 1;
+    max-width: 90vw;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    max-width: 90vw;
+    z-index: 1;
+}
+
+p {
+    font-size: clamp(14px, 3.5vw, 18px);
+    line-height: 1.6;
+    color: #e0e0e0;
+    margin-bottom: 40px;
+    max-width: 90vw;
+    z-index: 1;
+}
+
+.login-btn {
+    background-color: #d4ff4d;
+    color: #000;
+    padding: clamp(12px, 3vw, 16px) clamp(36px, 8vw, 48px);
+    border-radius: 8px;
+    font-size: clamp(16px, 4vw, 18px);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+    z-index: 1;
+    position: relative;
+    display: inline-block;
+    max-width: 90vw;
+}
+
+.login-btn:hover {
+    background-color: #c2eb45;
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(212, 255, 77, 0.3);
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+/* SVG for the star shape */
+.star-icon {
+    width: clamp(20px, 5vw, 30px);
+    height: clamp(20px, 5vw, 30px);
+    fill: #d4ff4d;
+}
+
+.login-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-text {
+    display: inline-block;
+    transition: opacity 0.3s ease;
+}
+
+.loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.loader.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-spinner {
+    width: 100%;
+    height: 100%;
+    border: 2px solid transparent;
+    border-top: 2px solid #000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* MOBILE RESPONSIVE - Updated */
+@media (max-width: 768px) {
+    .hero-container {
+        min-height: 100vh;
+        padding: 30px 15px;
+        /* Darker overlay for mobile readability */
+        background-image: 
+            linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+            url('/Img/bg-mobile.webp'),
+            url('/Img/bg.png');
+        background-attachment: scroll; /* Essential for mobile */
+    }
+    
+    .badge {
+        margin-bottom: 20px;
+        padding: 6px 16px;
+        font-size: 11px;
+    }
+    
+    .star-top-right {
+        top: 15px;
+        right: 15px;
+    }
+    
+    .star-bottom-left {
+        bottom: 15px;
+        left: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-container {
+        padding: 25px 12px;
+        background-attachment: scroll;
+    }
+    
+    .badge {
+        padding: 5px 14px;
+        font-size: 10px;
+    }
+    
+    h1 {
+        margin-bottom: 16px;
+    }
+    
+    p {
+        margin-bottom: 32px;
+    }
+}
+
+/* EXTRA SMALL SCREENS */
+@media (max-width: 360px) {
+    .hero-container {
+        padding: 20px 10px;
+        background-image: 
+            linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+            url('/Img/bg-mobile.webp'),
+            url('/Img/bg.png');
+        background-attachment: scroll;
+    }
+    
+    .badge {
+        font-size: 9px;
+        padding: 4px 12px;
+    }
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-big {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(212, 255, 77, 0.1);
+    border-top: 4px solid #d4ff4d;
+    border-radius: 50%;
+    animation: spinBig 1s linear infinite;
+}
+
+@keyframes spinBig {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    margin-top: 24px;
+    color: #d4ff4d;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
